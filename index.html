@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>くすリサーチ｜海外在住の日本人のための、薬剤師によるおくすり相談窓口</title>
+<meta name="description" content="言葉の通じない国での体調不良、使い慣れた日本の薬が手に入らない不安。国の許可を受けた実在の薬局の薬剤師が、日本語であなたの健康とおくすりのお悩みにお応えします。ご相談は無料です。">
+<meta property="og:title" content="くすリサーチ｜海外在住の日本人のための、おくすり相談窓口">
+<meta property="og:description" content="日本の薬剤師が、海外で暮らすあなたの健康とおくすりのお悩みに日本語でお応えします。ご相談は無料です。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;500;600;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F7F6F1;        /* 胡粉色：紙の白 */
+  --paper-deep:#EFEDE5;   /* 生成り：セクション地 */
+  --cream:#FBFAF5;        /* カード地 */
+  --ink:#262421;          /* 墨 */
+  --ink-soft:#4A473F;     /* やわらかい墨 */
+  --pine:#1F5741;         /* 常磐：深緑 */
+  --pine-deep:#174331;    /* 濃緑 */
+  --pine-pale:#E4EDE7;    /* 白緑 */
+  --pine-mist:#F0F4F0;    /* さらに淡い緑 */
+  --seal:#B93A2B;         /* 朱：印鑑の朱 */
+  --gold:#B98A34;         /* 金茶：温かみ */
+  --gold-pale:#F4EBD8;
+  --line:#DAD6CA;
+  --line-soft:#E8E4D8;
+  --maxw:1120px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+body{
+  font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;
+  color:var(--ink);background:var(--paper);
+  line-height:1.95;font-size:16px;-webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,.mincho{font-family:"Zen Old Mincho","Hiragino Mincho ProN",serif}
+img,svg{max-width:100%;display:block}
+a{color:var(--pine)}
+:focus-visible{outline:3px solid var(--seal);outline-offset:3px;border-radius:2px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+/* ===== buttons ===== */
+.btn{
+  display:inline-flex;align-items:center;gap:10px;background:var(--pine);color:#fff;text-decoration:none;
+  padding:15px 32px;border-radius:4px;font-weight:700;letter-spacing:.06em;font-size:.95rem;
+  border:1px solid var(--pine);transition:background .2s,transform .2s,box-shadow .2s;
+  box-shadow:0 6px 18px rgba(31,87,65,.18);
+}
+.btn:hover{background:var(--pine-deep);transform:translateY(-2px);box-shadow:0 10px 24px rgba(31,87,65,.26)}
+.btn .arrow{transition:transform .2s}
+.btn:hover .arrow{transform:translateX(3px)}
+.btn.ghost{background:#fff;color:var(--pine);box-shadow:none}
+.btn.ghost:hover{background:var(--pine-pale)}
+.btn.small{padding:10px 22px;font-size:.85rem;box-shadow:none}
+.btn.white{background:#fff;color:var(--pine);border-color:#fff}
+.btn.white:hover{background:var(--gold-pale)}
+
+/* ===== header ===== */
+header{position:sticky;top:0;z-index:60;background:rgba(247,246,241,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;height:66px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand .mark{width:38px;height:38px;flex-shrink:0}
+.brand-text{display:flex;flex-direction:column;line-height:1.25}
+.brand-text strong{font-family:"Zen Old Mincho",serif;font-size:1.18rem;letter-spacing:.06em;font-weight:700}
+.brand-text span{font-size:.66rem;color:var(--pine);letter-spacing:.1em}
+nav ul{display:flex;gap:28px;list-style:none;align-items:center}
+nav a{font-size:.85rem;text-decoration:none;color:var(--ink);letter-spacing:.05em}
+nav a:hover{color:var(--pine)}
+@media(max-width:900px){nav ul li:not(.nav-cta){display:none}}
+
+/* ===== hero ===== */
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(120% 120% at 85% 0%,var(--pine-mist) 0%,var(--paper) 45%),
+  linear-gradient(180deg,var(--paper) 0%,var(--paper-deep) 100%)}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:22px 22px;opacity:.35;pointer-events:none}
+.hero-inner{position:relative;display:grid;grid-template-columns:1fr 440px;gap:56px;align-items:center;padding:76px 0 84px}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--pine);font-size:.82rem;letter-spacing:.16em;font-weight:700;margin-bottom:22px}
+.hero .eyebrow::before{content:"";width:28px;height:1px;background:var(--pine)}
+.hero h1{font-size:clamp(2.1rem,5vw,3.25rem);line-height:1.42;letter-spacing:.04em;font-weight:700}
+.hero h1 .accent{color:var(--pine);position:relative}
+.hero h1 .accent::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.22em;background:var(--gold-pale);z-index:-1}
+.hero .lead{font-size:1.05rem;max-width:33em;margin:26px 0 12px;color:var(--ink-soft)}
+.hero .sub{font-size:.92rem;color:var(--ink-soft);max-width:33em;margin-bottom:30px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.hero-chips{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:26px}
+.hero-chips span{display:inline-flex;align-items:center;gap:7px;font-size:.82rem;color:var(--ink-soft)}
+.hero-chips .ck{color:var(--pine);flex-shrink:0}
+/* hero visual */
+.hero-visual{position:relative}
+.hero-photo{position:relative;border-radius:8px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 50px rgba(38,36,33,.14);aspect-ratio:4/4.4;background:var(--paper-deep)}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
+.hero-photo .tag{position:absolute;left:0;bottom:0;right:0;background:linear-gradient(180deg,transparent,rgba(23,43,33,.86));color:#fff;padding:40px 22px 18px}
+.hero-photo .tag .role{font-size:.72rem;letter-spacing:.14em;color:#CFE0D5}
+.hero-photo .tag .name{font-family:"Zen Old Mincho",serif;font-size:1.15rem;letter-spacing:.08em;margin-top:2px}
+.hero-seal{position:absolute;top:-22px;left:-22px;width:96px;height:96px;filter:drop-shadow(0 6px 14px rgba(38,36,33,.16));z-index:2}
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;gap:36px;padding:52px 0 60px}
+  .hero-visual{max-width:360px;margin:0 auto}
+}
+
+/* ===== trust bar ===== */
+.trustbar{background:var(--pine);color:#fff}
+.trustbar-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.14)}
+.trustbar-item{background:var(--pine);padding:24px 20px;display:flex;align-items:center;gap:14px}
+.trustbar-item svg{flex-shrink:0}
+.trustbar-item .t{font-family:"Zen Old Mincho",serif;font-size:1rem;letter-spacing:.06em;color:#fff}
+.trustbar-item .d{font-size:.74rem;color:#C6D8CD;letter-spacing:.03em}
+@media(max-width:820px){.trustbar-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:460px){.trustbar-grid{grid-template-columns:1fr}}
+
+/* ===== section base ===== */
+section{padding:92px 0}
+.section-head{margin-bottom:52px;max-width:44em}
+.section-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.section-head .eyebrow{color:var(--pine);font-size:.76rem;letter-spacing:.28em;font-weight:700;display:block;margin-bottom:12px}
+.section-head h2{font-size:clamp(1.5rem,3.4vw,2rem);letter-spacing:.08em;font-weight:700;line-height:1.5}
+.section-head p.sub{margin-top:16px;color:var(--ink-soft);font-size:.96rem}
+@media(max-width:820px){section{padding:64px 0}.section-head{margin-bottom:40px}}
+
+/* ===== worries ===== */
+.worries{background:var(--paper)}
+.worry-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.worry{background:var(--cream);border:1px solid var(--line);border-radius:8px;padding:30px 30px 32px;display:flex;gap:22px;align-items:flex-start;transition:transform .2s,box-shadow .2s}
+.worry:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(38,36,33,.08)}
+.worry .illust{width:96px;height:96px;flex-shrink:0}
+.worry h3{font-size:1.05rem;letter-spacing:.05em;margin-bottom:8px;color:var(--ink)}
+.worry p{font-size:.9rem;color:var(--ink-soft)}
+.worry-close{margin-top:44px;text-align:center}
+.worry-close p{font-family:"Zen Old Mincho",serif;font-size:clamp(1.15rem,2.6vw,1.5rem);letter-spacing:.1em;color:var(--pine);line-height:1.8}
+.worry-close .small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:.92rem;color:var(--ink-soft);letter-spacing:normal;margin-top:12px;display:block}
+@media(max-width:720px){.worry-grid{grid-template-columns:1fr}.worry{padding:24px}}
+
+/* ===== flow ===== */
+.flow{background:var(--pine);color:#F2F1EA;position:relative;overflow:hidden}
+.flow::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:24px 24px;pointer-events:none}
+.flow .section-head h2{color:#fff}
+.flow .section-head .eyebrow{color:#A9C7B6}
+.flow .section-head p.sub{color:#CFE0D5}
+.steps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.step{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:28px 22px 30px;position:relative}
+.step .stepno{display:inline-flex;align-items:center;gap:8px;font-family:"Zen Old Mincho",serif;font-size:.78rem;letter-spacing:.16em;color:#A9C7B6;margin-bottom:16px}
+.step .stepno b{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--pine);font-size:.95rem;font-weight:700}
+.step .illust{width:70px;height:70px;margin-bottom:14px}
+.step h3{font-size:1.05rem;color:#fff;letter-spacing:.05em;margin-bottom:10px}
+.step p{font-size:.85rem;color:#D8E4DC;line-height:1.85}
+.flow-note{margin-top:32px;font-size:.85rem;color:#CFE0D5;border-left:3px solid #A9C7B6;padding-left:16px;max-width:52em}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+
+/* ===== pharmacist ===== */
+.pharmacist{background:var(--paper-deep)}
+.ph-grid{display:grid;grid-template-columns:360px 1fr;gap:56px;align-items:start}
+.ph-photo{border-radius:8px;overflow:hidden;border:1px solid var(--line);box-shadow:0 16px 40px rgba(38,36,33,.12);aspect-ratio:4/4.6;background:var(--paper)}
+.ph-photo img{width:100%;height:100%;object-fit:cover}
+.ph-body .eyebrow{color:var(--pine);font-size:.76rem;letter-spacing:.28em;font-weight:700;display:block;margin-bottom:12px}
+.ph-body h2{font-size:1.7rem;letter-spacing:.06em}
+.ph-body .name{display:flex;align-items:baseline;gap:14px;margin:6px 0 4px}
+.ph-body .name .en{font-size:.8rem;color:var(--pine);letter-spacing:.14em}
+.ph-body .title{font-size:.86rem;color:var(--ink-soft);letter-spacing:.04em;margin-bottom:22px}
+.ph-body p{margin-bottom:16px;font-size:.95rem;color:var(--ink-soft)}
+.ph-quote{margin-top:24px;padding:24px 28px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--pine);border-radius:6px;
+  font-family:"Zen Old Mincho",serif;font-size:1.04rem;letter-spacing:.04em;color:var(--pine-deep);line-height:2}
+.ph-credentials{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.ph-credentials span{font-size:.78rem;background:var(--pine-pale);color:var(--pine-deep);padding:6px 14px;border-radius:999px;letter-spacing:.04em}
+@media(max-width:820px){.ph-grid{grid-template-columns:1fr;gap:32px}.ph-photo{max-width:320px}}
+
+/* ===== trust reasons ===== */
+.trust{background:var(--paper)}
+.trust-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.trust-card{background:var(--cream);border:1px solid var(--line);border-radius:8px;padding:32px 32px 34px;position:relative;display:flex;gap:20px;align-items:flex-start}
+.trust-card .ic{width:64px;height:64px;flex-shrink:0}
+.trust-card h3{font-size:1.08rem;letter-spacing:.05em;margin-bottom:10px;color:var(--pine)}
+.trust-card p{font-size:.9rem;color:var(--ink-soft)}
+@media(max-width:720px){.trust-grid{grid-template-columns:1fr}.trust-card{padding:26px}}
+
+/* ===== countries ===== */
+.countries{background:var(--pine-mist)}
+.countries-inner{display:grid;grid-template-columns:1fr 300px;gap:52px;align-items:center}
+.countries-list{display:flex;flex-wrap:wrap;gap:11px;margin-bottom:22px}
+.country{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 20px;font-size:.9rem;letter-spacing:.04em;display:inline-flex;align-items:center;gap:8px}
+.country .dot{width:7px;height:7px;border-radius:50%;background:var(--pine)}
+.countries p.note{font-size:.85rem;color:var(--ink-soft);max-width:44em}
+.countries .globe{width:100%;max-width:260px;margin:0 auto}
+@media(max-width:820px){.countries-inner{grid-template-columns:1fr}.countries .globe{max-width:200px}}
+
+/* ===== pricing ===== */
+.pricing{background:var(--paper)}
+.price-lead{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:30px}
+.price-hero{background:var(--pine);color:#fff;border-radius:10px;padding:34px 34px 36px;position:relative;overflow:hidden}
+.price-hero .free{font-family:"Zen Old Mincho",serif;font-size:2.4rem;letter-spacing:.05em;color:#fff;line-height:1.2}
+.price-hero .free small{font-size:1rem;margin-left:6px}
+.price-hero .lbl{font-size:.82rem;letter-spacing:.14em;color:#A9C7B6;margin-bottom:8px}
+.price-hero p{font-size:.86rem;color:#D8E4DC;margin-top:12px}
+.price-card{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:30px 32px}
+.price-card h3{font-size:1.02rem;color:var(--pine);letter-spacing:.05em;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.price-card p{font-size:.88rem;color:var(--ink-soft)}
+.price-card + .price-card{margin-top:0}
+.price-detail{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.pricing .legal{margin-top:28px;font-size:.8rem;color:var(--ink-soft);border-left:3px solid var(--line);padding-left:16px;max-width:56em}
+@media(max-width:720px){.price-lead,.price-detail{grid-template-columns:1fr}}
+
+/* ===== voices ===== */
+.voices{background:var(--paper-deep)}
+.voices-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.voice{background:#fff;border:1px solid var(--line);border-radius:8px;padding:30px 28px;position:relative}
+.voice .qm{font-family:"Zen Old Mincho",serif;font-size:2.6rem;color:var(--pine-pale);line-height:.6;height:24px}
+.voice p{font-size:.9rem;color:var(--ink-soft);margin-bottom:18px}
+.voice .who{font-size:.8rem;color:var(--pine);letter-spacing:.05em;display:flex;align-items:center;gap:8px}
+.voice .who::before{content:"";width:18px;height:1px;background:var(--pine)}
+@media(max-width:820px){.voices-grid{grid-template-columns:1fr}}
+
+/* ===== faq ===== */
+.faq{background:var(--paper)}
+.faq-list{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;padding:24px 44px 24px 40px;font-weight:700;font-size:.98rem;letter-spacing:.03em;list-style:none;position:relative;color:var(--ink)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";position:absolute;left:0;top:22px;font-family:"Zen Old Mincho",serif;color:var(--pine);font-weight:700;font-size:1.05rem}
+.faq summary::after{content:"";position:absolute;right:8px;top:29px;width:11px;height:11px;border-right:2px solid var(--pine);border-bottom:2px solid var(--pine);transform:rotate(45deg);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(-135deg)}
+.faq .a{padding:0 44px 26px 40px;font-size:.9rem;color:var(--ink-soft);position:relative}
+.faq .a::before{content:"A";position:absolute;left:0;top:-2px;font-family:"Zen Old Mincho",serif;color:var(--seal);font-weight:700;font-size:1.05rem}
+
+/* ===== final cta ===== */
+.cta-final{background:var(--pine);color:#fff;text-align:center;padding:96px 0;position:relative;overflow:hidden}
+.cta-final::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:24px 24px}
+.cta-final .inner{position:relative}
+.cta-final .eyebrow{color:#A9C7B6;font-size:.78rem;letter-spacing:.28em;font-weight:700;display:block;margin-bottom:16px}
+.cta-final h2{font-size:clamp(1.6rem,4vw,2.2rem);letter-spacing:.08em;margin-bottom:18px;line-height:1.5}
+.cta-final p{color:#D8E4DC;font-size:.96rem;max-width:38em;margin:0 auto 34px}
+.cta-final .sub-cta{margin-top:20px;font-size:.85rem;color:#CFE0D5}
+.cta-final .sub-cta a{color:#fff;text-underline-offset:3px}
+
+/* ===== footer ===== */
+footer{background:#1B1A16;color:#B7B5AB;padding:66px 0 40px;font-size:.85rem}
+.footer-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;margin-bottom:40px}
+.footer-brand{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.footer-brand .mark{width:36px;height:36px}
+.footer-brand strong{font-family:"Zen Old Mincho",serif;color:#fff;font-size:1.15rem;letter-spacing:.06em}
+footer dl{display:grid;grid-template-columns:110px 1fr;row-gap:9px;column-gap:12px}
+footer dt{color:#87857B}
+footer dd{color:#CBC9BF}
+footer h3{font-family:"Zen Old Mincho",serif;color:#fff;font-size:1rem;letter-spacing:.1em;margin-bottom:16px}
+.footer-links{display:flex;flex-direction:column;gap:11px}
+.footer-links a{color:#B7B5AB;text-decoration:none}
+.footer-links a:hover{color:#fff}
+.copyright{border-top:1px solid #333229;padding-top:24px;font-size:.75rem;color:#87857B;letter-spacing:.04em;line-height:1.9}
+@media(max-width:680px){.footer-grid{grid-template-columns:1fr;gap:36px}footer dl{grid-template-columns:96px 1fr}}
+
+/* ===== mobile sticky cta ===== */
+.mobile-cta{display:none}
+@media(max-width:900px){
+  .mobile-cta{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;gap:10px;padding:12px 16px;
+    background:rgba(247,246,241,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(38,36,33,.08)}
+  .mobile-cta .btn{flex:1;justify-content:center;padding:14px}
+  body{padding-bottom:76px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" aria-label="くすリサーチ トップへ">
+      <svg class="mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <rect x="1" y="1" width="38" height="38" rx="8" fill="#1F5741"/>
+        <path d="M20 8c0 5-4 7-4 12a4 4 0 008 0c0-5-4-7-4-12z" fill="#E4EDE7"/>
+        <path d="M12 22c3 1 5 3 5 7M28 22c-3 1-5 3-5 7" stroke="#A9C7B6" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="20" cy="21" r="2.2" fill="#B98A34"/>
+      </svg>
+      <span class="brand-text">
+        <strong>くすリサーチ</strong>
+        <span>薬剤師によるおくすり相談</span>
+      </span>
+    </a>
+    <nav aria-label="メインメニュー">
+      <ul>
+        <li><a href="#worries">お悩み</a></li>
+        <li><a href="#flow">ご相談の流れ</a></li>
+        <li><a href="#pharmacist">薬剤師紹介</a></li>
+        <li><a href="#trust">安心の理由</a></li>
+        <li><a href="#faq">よくある質問</a></li>
+        <li class="nav-cta"><a class="btn small" href="soudan.html">無料で相談する</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===== hero ===== -->
+  <section class="hero" style="padding:0">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow">海外在住の日本人のための、おくすり相談窓口</span>
+        <h1>海を越えても、<br><span class="accent">かかりつけ薬剤師</span>を。</h1>
+        <p class="lead">
+          言葉の通じない国での体調不良。使い慣れた薬が、手に入らない不安。
+          日本の薬剤師が、あなたの健康とおくすりのお悩みに<strong>日本語で</strong>お応えします。
+        </p>
+        <p class="sub">
+          ご相談は無料です。必要と判断した場合には、日本の法令とお住まいの国の制度の範囲内で、お薬をご自宅までお届けします。
+        </p>
+        <div class="hero-cta">
+          <a class="btn" href="soudan.html">無料で相談する<span class="arrow">→</span></a>
+          <a class="btn ghost" href="#flow">ご相談の流れを見る</a>
+        </div>
+        <div class="hero-chips">
+          <span><svg class="ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-8" stroke="#1F5741" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>国の許可を受けた実在の薬局</span>
+          <span><svg class="ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-8" stroke="#1F5741" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>薬剤師が一人ひとり対応</span>
+          <span><svg class="ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-8" stroke="#1F5741" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>ご相談は無料</span>
+          <span><svg class="ck" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-8" stroke="#1F5741" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>クレジット決済対応</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <!-- 朱印：認可の証 -->
+        <svg class="hero-seal" viewBox="0 0 96 96" aria-hidden="true">
+          <circle cx="48" cy="48" r="45" fill="rgba(255,255,255,.94)" stroke="#B93A2B" stroke-width="2.5"/>
+          <circle cx="48" cy="48" r="38" fill="none" stroke="#B93A2B" stroke-width="1"/>
+          <text x="48" y="38" text-anchor="middle" font-family="Zen Old Mincho,serif" font-size="15" font-weight="700" fill="#B93A2B" letter-spacing="1">薬剤師</text>
+          <text x="48" y="58" text-anchor="middle" font-family="Zen Old Mincho,serif" font-size="15" font-weight="700" fill="#B93A2B" letter-spacing="1">対応</text>
+          <line x1="26" y1="46" x2="70" y2="46" stroke="#B93A2B" stroke-width="1"/>
+        </svg>
+        <div class="hero-photo">
+          <img src="sugawara.jpg" alt="くすリサーチ 代表薬剤師 菅原 恭" loading="eager">
+          <div class="tag">
+            <div class="role">代表薬剤師</div>
+            <div class="name">菅原 恭</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== trust bar ===== -->
+  <div class="trustbar">
+    <div class="wrap">
+      <div class="trustbar-grid">
+        <div class="trustbar-item">
+          <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="none" stroke="#A9C7B6" stroke-width="1.4"/><path d="M17 8v9l6 4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><div class="t">薬剤師が全対応</div><div class="d">国家資格をもつ薬剤師</div></div>
+        </div>
+        <div class="trustbar-item">
+          <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 4l3.4 6.9 7.6 1.1-5.5 5.4 1.3 7.6L17 28.4l-6.8 3.6 1.3-7.6L6 19l7.6-1.1L17 4z" fill="none" stroke="#A9C7B6" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          <div><div class="t">ご相談無料</div><div class="d">お見積り後にご判断</div></div>
+        </div>
+        <div class="trustbar-item">
+          <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="6" y="5" width="22" height="24" rx="2" fill="none" stroke="#A9C7B6" stroke-width="1.4"/><path d="M11 12h12M11 17h12M11 22h7" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <div><div class="t">実在の薬局</div><div class="d">薬局開設許可 取得済</div></div>
+        </div>
+        <div class="trustbar-item">
+          <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="13" fill="none" stroke="#A9C7B6" stroke-width="1.4"/><path d="M4 17h26M17 4c4 4 4 22 0 26M17 4c-4 4-4 22 0 26" stroke="#fff" stroke-width="1.3" fill="none"/></svg>
+          <div><div class="t">世界各国へ配送</div><div class="d">追跡番号付きの国際便</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== worries ===== -->
+  <section class="worries" id="worries">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="eyebrow">ONAYAMI</span>
+        <h2>こんな不安を、ひとりで抱えていませんか</h2>
+        <p class="sub">海外での暮らしには、日本にいれば当たり前だった「おくすりの安心」がありません。くすリサーチは、その隙間を埋めるためにあります。</p>
+      </div>
+      <div class="worry-grid">
+        <div class="worry">
+          <!-- 言葉の壁：病院 -->
+          <svg class="illust" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+            <rect x="8" y="20" width="80" height="56" rx="6" fill="#E4EDE7"/>
+            <rect x="8" y="20" width="80" height="14" rx="6" fill="#1F5741"/>
+            <path d="M40 27h16M43 20v-6a5 5 0 0110 0v6" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+            <rect x="42" y="44" width="12" height="26" rx="2" fill="#fff"/><rect x="35" y="51" width="26" height="12" rx="2" fill="#fff"/>
+            <circle cx="70" cy="60" r="15" fill="#fff" stroke="#B98A34" stroke-width="2"/>
+            <text x="70" y="66" text-anchor="middle" font-family="serif" font-size="17" font-weight="700" fill="#B98A34">?</text>
+          </svg>
+          <div><h3>言葉が通じず、病院に行きづらい</h3><p>現地の病院は言葉の壁があり、症状のニュアンスをうまく伝えられない。診察を受けるだけでもひと苦労……。</p></div>
+        </div>
+        <div class="worry">
+          <!-- 現地の薬が合わない -->
+          <svg class="illust" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+            <rect x="22" y="30" width="34" height="46" rx="6" fill="#fff" stroke="#1F5741" stroke-width="2"/>
+            <rect x="26" y="22" width="26" height="12" rx="3" fill="#1F5741"/>
+            <path d="M22 48h34" stroke="#1F5741" stroke-width="2"/>
+            <text x="39" y="66" text-anchor="middle" font-family="serif" font-size="13" fill="#4A473F">Rx</text>
+            <circle cx="68" cy="34" r="15" fill="#B93A2B"/>
+            <path d="M62 34h12" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <div><h3>現地の薬が、体に合わない</h3><p>日本で使っていた薬と成分も量も違う。効きすぎたり、効かなかったり。自分に合うものが、どれか分からない。</p></div>
+        </div>
+        <div class="worry">
+          <!-- 一時帰国で買いだめ -->
+          <svg class="illust" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+            <rect x="20" y="34" width="42" height="34" rx="5" fill="#E4EDE7" stroke="#1F5741" stroke-width="2"/>
+            <path d="M32 34v-6a4 4 0 014-4h10a4 4 0 014 4v6" fill="none" stroke="#1F5741" stroke-width="2"/>
+            <path d="M20 48h42" stroke="#1F5741" stroke-width="1.6"/>
+            <circle cx="70" cy="58" r="16" fill="#fff" stroke="#B98A34" stroke-width="2"/>
+            <path d="M70 50v8l5 3" stroke="#B98A34" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div><h3>一時帰国のたびに、買いだめ</h3><p>帰国のたびに薬局を回って買い込む。重い荷物、限られた滞在時間。そろそろ底をつきそうで、気が休まらない。</p></div>
+        </div>
+        <div class="worry">
+          <!-- 家族・子どもの不安 -->
+          <svg class="illust" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+            <circle cx="36" cy="30" r="10" fill="#1F5741"/>
+            <path d="M20 72c0-10 7-18 16-18s16 8 16 18" fill="#E4EDE7"/>
+            <circle cx="62" cy="42" r="7" fill="#B98A34"/>
+            <path d="M51 72c0-7 5-13 11-13s11 6 11 13" fill="#F4EBD8"/>
+            <path d="M40 52c4-3 12-3 16 0" stroke="#1F5741" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          </svg>
+          <div><h3>子どもや家族の体調も心配</h3><p>子どもの発熱やアレルギー。日本語で相談できる相手が近くにいない。何かあったとき、どこを頼ればいいのか分からない。</p></div>
+        </div>
+      </div>
+      <div class="worry-close">
+        <p>その不安、日本の薬剤師にお任せください。</p>
+        <span class="small">まずは無料の相談から。必要がなければ、それで終わりで構いません。</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== flow ===== -->
+  <section class="flow" id="flow">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">NAGARE</span>
+        <h2>ご相談から、お届けまでの流れ</h2>
+        <p class="sub">時差に配慮し、メールでのやり取りが基本です。ご相談だけで終わっても、費用は一切かかりません。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="stepno"><b>1</b>STEP</span>
+          <svg class="illust" viewBox="0 0 70 70" fill="none" aria-hidden="true">
+            <path d="M10 14h38a6 6 0 016 6v16a6 6 0 01-6 6H26l-12 9V42h-4a6 6 0 01-6-6V20a6 6 0 016-6z" fill="#fff"/>
+            <path d="M16 24h26M16 32h18" stroke="#1F5741" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="54" cy="50" r="12" fill="#B98A34"/>
+            <path d="M49 50l3.5 3.5L60 46" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h3>無料相談</h3>
+          <p>症状やお困りごと、今お使いの薬などを相談フォームからお送りください。ご相談は何度でも無料です。</p>
+        </div>
+        <div class="step">
+          <span class="stepno"><b>2</b>STEP</span>
+          <svg class="illust" viewBox="0 0 70 70" fill="none" aria-hidden="true">
+            <rect x="16" y="10" width="38" height="50" rx="5" fill="#fff"/>
+            <rect x="27" y="6" width="16" height="9" rx="3" fill="#B98A34"/>
+            <path d="M23 26h24M23 34h24M23 42h16" stroke="#1F5741" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="46" cy="46" r="12" fill="#1F5741"/>
+            <path d="M46 40v6M40 46h12" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <h3>薬剤師の問診</h3>
+          <p>薬剤師がご相談に回答し、ご持病・アレルギー・飲み合わせなども確認します。安全を第一に考えます。</p>
+        </div>
+        <div class="step">
+          <span class="stepno"><b>3</b>STEP</span>
+          <svg class="illust" viewBox="0 0 70 70" fill="none" aria-hidden="true">
+            <rect x="10" y="16" width="50" height="34" rx="4" fill="#fff"/>
+            <path d="M10 20l25 16 25-16" fill="none" stroke="#1F5741" stroke-width="2.2" stroke-linejoin="round"/>
+            <circle cx="35" cy="34" r="9" fill="#B98A34"/>
+            <text x="35" y="38" text-anchor="middle" font-family="serif" font-size="10" font-weight="700" fill="#fff">¥</text>
+          </svg>
+          <h3>ご提案・お見積り</h3>
+          <p>適切と判断した場合のみ、法令とお住まいの国の制度の範囲内でご提案し、費用の明細をメールでご案内します。</p>
+        </div>
+        <div class="step">
+          <span class="stepno"><b>4</b>STEP</span>
+          <svg class="illust" viewBox="0 0 70 70" fill="none" aria-hidden="true">
+            <path d="M8 40l52-22-14 40-10-12-18 8z" fill="#fff"/>
+            <path d="M60 18L28 46" stroke="#1F5741" stroke-width="2" stroke-linecap="round"/>
+            <path d="M28 46v10l8-6" fill="#B98A34"/>
+          </svg>
+          <h3>発送・フォロー</h3>
+          <p>ご入金の確認後、追跡番号付きの国際便で発送。お手元に届いたあとの使い方のご質問にもお答えします。</p>
+        </div>
+      </div>
+      <p class="flow-note">
+        ご相談の結果、現地の医療機関の受診をおすすめする場合があります。私たちは商いよりも、お客様の健康と安全を最優先します。
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== pharmacist ===== -->
+  <section class="pharmacist" id="pharmacist">
+    <div class="wrap">
+      <div class="ph-grid">
+        <div class="ph-photo">
+          <img src="sugawara.jpg" alt="くすリサーチ 代表薬剤師 菅原 恭" loading="lazy">
+        </div>
+        <div class="ph-body">
+          <span class="eyebrow">YAKUZAISHI</span>
+          <h2>あなたの相談に、私が直接お応えします</h2>
+          <div class="name"><span class="mincho" style="font-size:1.35rem">菅原 恭</span><span class="en">SUGAWARA KYO</span></div>
+          <p class="title">株式会社カホン 代表取締役／薬剤師</p>
+          <p>
+            北海道大学薬学部を卒業後、調剤薬局や漢方薬局の勤務を経て独立しました。これまでに店頭とオンラインで延べ15万人以上の健康相談や薬のご相談に対応しています。
+          </p>
+          <p>
+            海外にお住まいの方への配送実績もあり、各種法規制やお住まいの国の医薬品持ち込み制度にも精通しています。お客様の健康を最優先することと、正直かつ誠実であること。それが、私の変わらない仕事の軸です。
+          </p>
+          <div class="ph-quote">
+            「海外での体調不良は、日本にいるときの何倍も心細いものです。<br>
+            『日本語で相談できる薬剤師がいる』ということ自体が安心につながると信じて、お一人おひとり、丁寧にお応えしています。」
+          </div>
+          <div class="ph-credentials">
+            <span>薬剤師（国家資格）</span>
+            <span>北海道大学薬学部 卒</span>
+            <span>調剤薬局・漢方薬局 勤務</span>
+            <span>海外配送の実績多数</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== trust reasons ===== -->
+  <section class="trust" id="trust">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="eyebrow">ANSHIN</span>
+        <h2>くすリサーチが安心である、4つの理由</h2>
+        <p class="sub">「なんだか怪しい」と感じさせないこと。それは私たちがいちばん大切にしていることです。正直にお伝えします。</p>
+      </div>
+      <div class="trust-grid">
+        <div class="trust-card">
+          <svg class="ic" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <circle cx="32" cy="32" r="30" fill="#F4EBD8"/>
+            <circle cx="32" cy="32" r="22" fill="none" stroke="#B93A2B" stroke-width="2"/>
+            <text x="32" y="28" text-anchor="middle" font-family="serif" font-size="11" font-weight="700" fill="#B93A2B">許可</text>
+            <text x="32" y="42" text-anchor="middle" font-family="serif" font-size="11" font-weight="700" fill="#B93A2B">済</text>
+            <line x1="16" y1="32" x2="48" y2="32" stroke="#B93A2B" stroke-width="1"/>
+          </svg>
+          <div>
+            <h3>国の許可を受けた、実在の薬局です</h3>
+            <p>くすリサーチは、医薬品医療機器等法（薬機法）に基づく薬局開設許可を受けた、日本の調剤薬局によるサービスです。許可番号も明記しています。</p>
+          </div>
+        </div>
+        <div class="trust-card">
+          <svg class="ic" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <circle cx="32" cy="32" r="30" fill="#E4EDE7"/>
+            <circle cx="32" cy="24" r="8" fill="#1F5741"/>
+            <path d="M18 48c0-8 6-14 14-14s14 6 14 14" fill="#1F5741"/>
+            <rect x="27" y="34" width="10" height="6" fill="#fff"/>
+            <path d="M32 40v6M29 43h6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <h3>薬剤師が、一人ひとり問診します</h3>
+            <p>自動販売のような仕組みではありません。すべてのご相談に薬剤師が目を通し、ご持病・アレルギー・併用薬などを確認します。内容によってはお断りすることも、受診をおすすめすることもあります。</p>
+          </div>
+        </div>
+        <div class="trust-card">
+          <svg class="ic" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <circle cx="32" cy="32" r="30" fill="#E4EDE7"/>
+            <path d="M32 14v34" stroke="#1F5741" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M18 20h28" stroke="#1F5741" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="18" cy="20" r="2.6" fill="#B98A34"/><circle cx="46" cy="20" r="2.6" fill="#B98A34"/>
+            <path d="M12 34l6-11 6 11a6 6 0 01-12 0zM40 34l6-11 6 11a6 6 0 01-12 0z" fill="none" stroke="#1F5741" stroke-width="2" stroke-linejoin="round"/>
+            <rect x="27" y="48" width="10" height="4" rx="1" fill="#1F5741"/>
+          </svg>
+          <div>
+            <h3>両国の法令・制度の範囲内で</h3>
+            <p>日本の薬機法と、お住まいの国の個人輸入制度の両方を確認し、その範囲内でのみ対応します。お届けできない国・成分・数量は、正直にお伝えします。</p>
+          </div>
+        </div>
+        <div class="trust-card">
+          <svg class="ic" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <circle cx="32" cy="32" r="30" fill="#E4EDE7"/>
+            <circle cx="32" cy="32" r="16" fill="none" stroke="#1F5741" stroke-width="2"/>
+            <path d="M16 32h32M32 16c5 5 5 27 0 32M32 16c-5 5-5 27 0 32" stroke="#1F5741" stroke-width="1.5" fill="none"/>
+            <path d="M20 44l24-24" stroke="#B93A2B" stroke-width="2" stroke-linecap="round"/>
+            <path d="M44 20v7h-7" stroke="#B93A2B" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div>
+            <h3>すべて追跡できる配送で</h3>
+            <p>発送はすべて追跡番号付きの国際便。アメリカ・中国・タイなど複数国へのお届け実績があります。万一、通関で止まった場合の対応も、事前に明示しています。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== countries ===== -->
+  <section class="countries" id="countries">
+    <div class="wrap countries-inner">
+      <div>
+        <div class="section-head" style="margin-bottom:28px">
+          <span class="eyebrow">KUNI</span>
+          <h2>ご相談いただける、国・地域</h2>
+        </div>
+        <div class="countries-list">
+          <span class="country"><span class="dot"></span>アメリカ</span>
+          <span class="country"><span class="dot"></span>カナダ</span>
+          <span class="country"><span class="dot"></span>イギリス</span>
+          <span class="country"><span class="dot"></span>スイス</span>
+          <span class="country"><span class="dot"></span>中国</span>
+          <span class="country"><span class="dot"></span>韓国</span>
+          <span class="country"><span class="dot"></span>タイ</span>
+          <span class="country"><span class="dot"></span>シンガポール</span>
+          <span class="country"><span class="dot"></span>ベトナム</span>
+          <span class="country"><span class="dot"></span>台湾</span>
+          <span class="country" style="border-style:dashed">そのほかの国もご相談ください</span>
+        </div>
+        <p class="note">
+          国・地域によって医薬品の持ち込み制度が異なるため、お届けできる内容や数量に違いがあります。上記以外の国にお住まいの方も、まずはお気軽にご相談ください。対応可否を個別にお調べしてご回答します。
+        </p>
+      </div>
+      <div>
+        <svg class="globe" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+          <circle cx="100" cy="100" r="72" fill="#fff" stroke="#1F5741" stroke-width="2"/>
+          <ellipse cx="100" cy="100" rx="30" ry="72" fill="none" stroke="#DAD6CA" stroke-width="1.4"/>
+          <ellipse cx="100" cy="100" rx="58" ry="72" fill="none" stroke="#DAD6CA" stroke-width="1.4"/>
+          <line x1="28" y1="100" x2="172" y2="100" stroke="#DAD6CA" stroke-width="1.4"/>
+          <path d="M40 74h120M34 126h132" stroke="#DAD6CA" stroke-width="1.4"/>
+          <path d="M72 62c10 8 6 20 18 24s10 16 0 22-4 18-16 20" fill="#E4EDE7"/>
+          <path d="M120 70c8 2 14 10 10 18s-14 6-10 16 12 8 8 18" fill="#E4EDE7"/>
+          <circle cx="100" cy="100" r="5" fill="#B93A2B"/>
+          <path d="M100 100l38-30" stroke="#B98A34" stroke-width="2" stroke-dasharray="3 4" stroke-linecap="round"/>
+          <path d="M100 100l-34 34" stroke="#B98A34" stroke-width="2" stroke-dasharray="3 4" stroke-linecap="round"/>
+          <path d="M100 100l40 26" stroke="#B98A34" stroke-width="2" stroke-dasharray="3 4" stroke-linecap="round"/>
+          <circle cx="138" cy="70" r="4" fill="#B98A34"/><circle cx="66" cy="134" r="4" fill="#B98A34"/><circle cx="140" cy="126" r="4" fill="#B98A34"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== pricing ===== -->
+  <section class="pricing" id="pricing">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="eyebrow">RYOKIN</span>
+        <h2>費用について</h2>
+        <p class="sub">分かりにくい料金は、信頼を損ないます。かかる費用と、その仕組みを正直にお伝えします。</p>
+      </div>
+      <div class="price-lead">
+        <div class="price-hero">
+          <div class="lbl">ご相談・お見積り</div>
+          <div class="free">無料<small>／円</small></div>
+          <p>薬剤師への健康相談・おくすり相談、お届け可否の確認、お見積りはすべて無料です。相談だけで終わった場合も、費用はいただきません。</p>
+        </div>
+        <div style="display:grid;gap:22px">
+          <div class="price-card">
+            <h3><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6l8 5 8-5M2 6v9h16V6M2 6l8-4 8 4" fill="none" stroke="#1F5741" stroke-width="1.6" stroke-linejoin="round"/></svg>おくすり代・国際送料</h3>
+            <p>ご相談内容とお届け先の国により異なるため、問診の後、費用の明細をメールで個別にご案内します。ご納得いただいてからのお手続きとなり、ご案内前に費用が発生することはありません。</p>
+          </div>
+          <div class="price-card">
+            <h3><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="4" width="16" height="12" rx="2" fill="none" stroke="#1F5741" stroke-width="1.6"/><path d="M2 8h16" stroke="#1F5741" stroke-width="1.6"/></svg>お支払い方法</h3>
+            <p>クレジットカード決済に対応。お見積りにご納得いただいた後、安全な決済ページのURLをメールでお送りします。カード情報は決済会社のセキュアな画面で直接処理され、当店に伝わることはありません。</p>
+          </div>
+        </div>
+      </div>
+      <p class="legal">
+        日本の法令（医薬品等適正広告基準）により、医療用医薬品の品目名や価格をウェブサイト上に掲載することはできません。具体的な内容は、薬剤師による問診の後に個別にご案内しています。あらかじめご了承ください。
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== voices ===== -->
+  <section class="voices" id="voices">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="eyebrow">KOE</span>
+        <h2>ご利用いただいた方の声</h2>
+      </div>
+      <div class="voices-grid">
+        <div class="voice">
+          <div class="qm">“</div>
+          <p>現地の薬が体に合わず困っていたところ、日本語で丁寧に相談に乗っていただけました。質問がしっかりしていて、かえって安心できました。</p>
+          <div class="who">アメリカ在住・40代女性</div>
+        </div>
+        <div class="voice">
+          <div class="qm">“</div>
+          <p>一時帰国のたびに病院や薬局を回る負担がなくなりました。配送状況も追跡番号で確認でき、思ったより早く届きました。</p>
+          <div class="who">台湾在住・50代男性</div>
+        </div>
+        <div class="voice">
+          <div class="qm">“</div>
+          <p>子どもの体調のことを気軽に日本語で聞ける相手がいるのが、何よりありがたいです。受診をすすめてくれた誠実さも信頼できました。</p>
+          <div class="who">シンガポール在住・30代女性</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== faq ===== -->
+  <section class="faq" id="faq">
+    <div class="wrap" style="max-width:900px">
+      <div class="section-head center">
+        <span class="eyebrow">SHITSUMON</span>
+        <h2>よくあるご質問</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>処方箋がなくても相談できますか？</summary>
+          <p class="a">はい、ご相談はどなたでも無料でご利用いただけます。お薬をお届けできるかどうかは、ご相談内容とお住まいの国の制度をふまえて薬剤師が判断し、日本と滞在国の法令の範囲内でご案内します。</p>
+        </details>
+        <details>
+          <summary>どんな薬でも送ってもらえますか？</summary>
+          <p class="a">いいえ、麻薬・向精神薬・習慣性医薬品などはお取り扱いできません。また、国ごとに持ち込みが認められる成分や数量の上限が定められており、その範囲を超えるお届けはできません。お届けできない場合は、理由とともに正直にお伝えします。</p>
+        </details>
+        <details>
+          <summary>医師の診察はしてもらえますか？</summary>
+          <p class="a">私たちは薬剤師であり、医師ではないため、診断や治療は行えません。ご相談の内容から医師の診察が必要と考えられる場合は、現地の医療機関の受診をおすすめします。受診の隙に症状を伝えやすくするためのご相談にも応じています。</p>
+        </details>
+        <details>
+          <summary>荷物が税関で止まってしまったら？</summary>
+          <p class="a">すべて追跡番号付きの国際便でお送りし、配送状況を双方で確認できます。万一、通関で止まってしまった場合の対応（再送のご案内など）は、事前にお見積りメールで明示していますので、ご確認のうえお申し込みください。</p>
+        </details>
+        <details>
+          <summary>届くまでどのくらいかかりますか？</summary>
+          <p class="a">お届け先の国や通関状況により異なりますが、発送からおおむね3〜14日程度が目安です。お急ぎの事情がある場合は、ご相談の際にお知らせください。</p>
+        </details>
+        <details>
+          <summary>支払いはどうすればいいですか？</summary>
+          <p class="a">クレジットカードでお支払いいただけます。お見積りにご承諾後、安全な決済ページのURLをメールでお送りしますので、そちらからお手続きください。海外発行のカードもご利用いただけます。お支払いは日本円建てとなり、外貨への換算はご利用のカード会社の規定によります。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== final cta ===== -->
+  <section class="cta-final" id="cta">
+    <div class="wrap inner">
+      <span class="eyebrow">SOUDAN</span>
+      <h2>まずは、無料相談から。</h2>
+      <p>
+        「これ、聞いてもいいのかな」という小さなことこそ、お聞かせください。<br>
+        薬剤師が一件ずつ、日本語でお応えします。しつこい勧誘は一切ありません。
+      </p>
+      <a class="btn white" href="soudan.html">相談フォームをひらく<span class="arrow">→</span></a>
+      <div class="sub-cta">お急ぎの方は <a href="mailto:info@kusuresearch.com">info@kusuresearch.com</a> へ直接どうぞ</div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <svg class="mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <rect x="1" y="1" width="38" height="38" rx="8" fill="#1F5741"/>
+            <path d="M20 8c0 5-4 7-4 12a4 4 0 008 0c0-5-4-7-4-12z" fill="#E4EDE7"/>
+            <path d="M12 22c3 1 5 3 5 7M28 22c-3 1-5 3-5 7" stroke="#A9C7B6" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="20" cy="21" r="2.2" fill="#B98A34"/>
+          </svg>
+          <strong>くすリサーチ</strong>
+        </div>
+        <dl>
+          <dt>運営</dt><dd>株式会社カホン</dd>
+          <dt>代表薬剤師</dt><dd>菅原 恭</dd>
+          <dt>所在地</dt><dd>〒065-0022 北海道札幌市東区北二十二条東十五丁目4番20号</dd>
+          <dt>許可</dt><dd>薬局開設許可　札保医許可(薬) 第3106号</dd>
+          <dt>連絡先</dt><dd>info@kusuresearch.com</dd>
+          <dt>営業時間</dt><dd>11:00〜18:00（日本時間）／定休日：土日祝</dd>
+        </dl>
+      </div>
+      <div>
+        <h3>ご案内</h3>
+        <div class="footer-links">
+          <a href="soudan.html">無料相談フォーム</a>
+          <a href="#flow">ご相談の流れ</a>
+          <a href="#faq">よくあるご質問</a>
+          <a href="tokusho.html">特定商取引法に基づく表記</a>
+          <a href="privacy.html">プライバシーポリシー</a>
+        </div>
+      </div>
+    </div>
+    <p class="copyright">
+      本サービスは医師による診断・治療に代わるものではありません。お届けする医薬品は、お客様ご自身による個人使用を目的とした、お住まいの国の制度の範囲内でのご利用に限られます。<br>
+      © 株式会社カホン
+    </p>
+  </div>
+</footer>
+
+<!-- mobile sticky cta -->
+<div class="mobile-cta">
+  <a class="btn" href="soudan.html" style="flex:1">無料で相談する →</a>
+</div>
+
+</body>
+</html>
