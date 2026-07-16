@@ -49,9 +49,7 @@ BASE = "https://meds.qlifepro.com"
 # {q} に URL エンコード済みキーワードが入る。サイト側の検索エンドポイントが
 # 変わった場合はここを直す。フォールバックも用意してある。
 SEARCH_URL_TEMPLATES = [
-    BASE + "/search/?keyword={q}",
-    BASE + "/search/?q={q}",
-    BASE + "/search?keyword={q}",
+    BASE + "/search/{q}",
 ]
 # ------------------------------------------------------------------------------
 
