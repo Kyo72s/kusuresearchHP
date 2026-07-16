@@ -1,0 +1,9 @@
+# 生成物（実行して取得した画像・レポート）
+images/
+download_report.csv
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/

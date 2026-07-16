@@ -1,0 +1,6 @@
+# engine=playwright（既定・推奨。ボット対策サイトに強い）
+playwright>=1.44
+
+# engine=requests を使う場合のみ必要
+requests>=2.31
+beautifulsoup4>=4.12
