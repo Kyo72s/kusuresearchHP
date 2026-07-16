@@ -183,24 +183,49 @@ def run_playwright(meds, out_dir, delay, headful, overwrite):
 def search_detail_pw(page, name, delay):
     from playwright.sync_api import TimeoutError as PWTimeout
 
+    sidebar_pattern = re.compile(r'^(\d{1,2}/\d{1,2}\s|\d+\s)')
+
     for tmpl in SEARCH_URL_TEMPLATES:
         url = tmpl.format(q=quote(name))
         try:
             page.goto(url, wait_until="domcontentloaded", timeout=45000)
-            page.wait_for_timeout(int(delay * 1000))
         except PWTimeout:
             continue
+
+        # 検索結果はAjaxで後から描画されるため、サイドバー固定枠以外の
+        # detailリンクが現れるまで少し待つ（最大8秒）
+        try:
+            page.wait_for_function(
+                """() => {
+                    const anchors = Array.from(document.querySelectorAll('a[href*="/detail/"]'));
+                    return anchors.some(a => {
+                        const t = a.textContent.trim();
+                        return t && !/^\\d{1,2}\\/\\d{1,2}\\s/.test(t) && !/^\\d+\\s/.test(t);
+                    });
+                }""",
+                timeout=8000,
+            )
+        except PWTimeout:
+            pass
+        page.wait_for_timeout(int(delay * 1000))
+
         anchors = page.eval_on_selector_all(
             'a[href*="/detail/"]',
             "els => els.map(e => [e.textContent.trim(), e.href])",
         )
-        candidates = [(t, h) for t, h in anchors if "/detail/" in h]
+        candidates = []
+        for t, h in anchors:
+            if "/detail/" not in h:
+                continue
+            if sidebar_pattern.match(t):
+                continue  # よく見られている薬剤・最近改定された添付文書を除外
+            candidates.append((t, h))
+
         if candidates:
             chosen = choose_detail(candidates, name)
-            if chosen:
+            if chosen and chosen["score"] >= 1:
                 return chosen
     return None
-
 
 def extract_image_url_pw(page):
     """
