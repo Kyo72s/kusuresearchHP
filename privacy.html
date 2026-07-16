@@ -27,7 +27,7 @@ a{color:var(--pine)}
 header{position:sticky;top:0;z-index:60;background:rgba(247,246,241,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .header-inner{display:flex;align-items:center;justify-content:space-between;height:66px;max-width:1120px;margin:0 auto;padding:0 24px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
-.brand .mark{width:36px;height:36px;flex-shrink:0}
+.brand .mark{width:40px;height:40px;flex-shrink:0;object-fit:contain;background:#fff;border-radius:9px;padding:3px;box-shadow:0 1px 3px rgba(38,36,33,.12)}
 .brand-text{display:flex;flex-direction:column;line-height:1.25}
 .brand-text strong{font-family:"Zen Old Mincho",serif;font-size:1.12rem;letter-spacing:.06em;font-weight:700}
 .brand-text span{font-size:.64rem;color:var(--pine);letter-spacing:.1em}
@@ -52,7 +52,7 @@ th{background:var(--pine-pale);font-weight:700;width:210px;font-family:"Zen Old 
 footer{background:#1B1A16;color:#B7B5AB;padding:56px 0 38px;font-size:.85rem}
 .footer-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:44px;margin-bottom:36px;max-width:1120px;margin-left:auto;margin-right:auto;padding:0 24px}
 .footer-brand{display:flex;align-items:center;gap:12px;margin-bottom:18px}
-.footer-brand .mark{width:34px;height:34px}
+.footer-brand .mark{width:36px;height:36px;object-fit:contain;background:#fff;border-radius:8px;padding:3px}
 .footer-brand strong{font-family:"Zen Old Mincho",serif;color:#fff;font-size:1.12rem;letter-spacing:.06em}
 footer dl{display:grid;grid-template-columns:104px 1fr;row-gap:8px;column-gap:12px}
 footer dt{color:#87857B}
@@ -68,7 +68,7 @@ footer h3{font-family:"Zen Old Mincho",serif;color:#fff;font-size:1rem;letter-sp
 <body>
 <header><div class="header-inner">
   <a class="brand" href="index.html" aria-label="くすリサーチ トップへ">
-    <svg class="mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="8" fill="#1F5741"/><path d="M20 8c0 5-4 7-4 12a4 4 0 008 0c0-5-4-7-4-12z" fill="#E4EDE7"/><path d="M12 22c3 1 5 3 5 7M28 22c-3 1-5 3-5 7" stroke="#A9C7B6" stroke-width="1.6" stroke-linecap="round"/><circle cx="20" cy="21" r="2.2" fill="#B98A34"/></svg>
+    <img class="mark" src="logo_figure.png" alt="くすリサーチ ロゴ">
     <span class="brand-text"><strong>くすリサーチ</strong><span>薬剤師によるおくすり相談</span></span>
   </a>
   <a class="btn small" href="soudan.html">無料で相談する</a>
@@ -128,7 +128,7 @@ footer h3{font-family:"Zen Old Mincho",serif;color:#fff;font-size:1rem;letter-sp
 <footer>
   <div class="footer-grid">
     <div>
-      <div class="footer-brand"><svg class="mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="8" fill="#1F5741"/><path d="M20 8c0 5-4 7-4 12a4 4 0 008 0c0-5-4-7-4-12z" fill="#E4EDE7"/><path d="M12 22c3 1 5 3 5 7M28 22c-3 1-5 3-5 7" stroke="#A9C7B6" stroke-width="1.6" stroke-linecap="round"/><circle cx="20" cy="21" r="2.2" fill="#B98A34"/></svg><strong>くすリサーチ</strong></div>
+      <div class="footer-brand"><img class="mark" src="logo_figure.png" alt="くすリサーチ ロゴ"><strong>くすリサーチ</strong></div>
       <dl>
         <dt>運営</dt><dd>株式会社カホン</dd>
         <dt>代表薬剤師</dt><dd>菅原 恭</dd>

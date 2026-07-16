@@ -66,7 +66,7 @@ a{color:var(--pine)}
 header{position:sticky;top:0;z-index:60;background:rgba(247,246,241,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .header-inner{display:flex;align-items:center;justify-content:space-between;height:66px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
-.brand .mark{width:38px;height:38px;flex-shrink:0}
+.brand .mark{width:40px;height:40px;flex-shrink:0;object-fit:contain;background:#fff;border-radius:9px;padding:3px;box-shadow:0 1px 3px rgba(38,36,33,.12)}
 .brand-text{display:flex;flex-direction:column;line-height:1.25}
 .brand-text strong{font-family:"Zen Old Mincho",serif;font-size:1.18rem;letter-spacing:.06em;font-weight:700}
 .brand-text span{font-size:.66rem;color:var(--pine);letter-spacing:.1em}
@@ -186,6 +186,7 @@ section{padding:92px 0}
 .countries-list{display:flex;flex-wrap:wrap;gap:11px;margin-bottom:22px}
 .country{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 20px;font-size:.9rem;letter-spacing:.04em;display:inline-flex;align-items:center;gap:8px}
 .country .dot{width:7px;height:7px;border-radius:50%;background:var(--pine)}
+.country .flag{width:22px;height:15px;border-radius:2px;flex-shrink:0;box-shadow:0 0 0 1px rgba(0,0,0,.10)}
 .countries p.note{font-size:.85rem;color:var(--ink-soft);max-width:44em}
 .countries .globe{width:100%;max-width:260px;margin:0 auto}
 @media(max-width:820px){.countries-inner{grid-template-columns:1fr}.countries .globe{max-width:200px}}
@@ -242,7 +243,7 @@ section{padding:92px 0}
 footer{background:#1B1A16;color:#B7B5AB;padding:66px 0 40px;font-size:.85rem}
 .footer-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;margin-bottom:40px}
 .footer-brand{display:flex;align-items:center;gap:12px;margin-bottom:20px}
-.footer-brand .mark{width:36px;height:36px}
+.footer-brand .mark{width:36px;height:36px;object-fit:contain;background:#fff;border-radius:8px;padding:3px}
 .footer-brand strong{font-family:"Zen Old Mincho",serif;color:#fff;font-size:1.15rem;letter-spacing:.06em}
 footer dl{display:grid;grid-template-columns:110px 1fr;row-gap:9px;column-gap:12px}
 footer dt{color:#87857B}
@@ -269,12 +270,7 @@ footer h3{font-family:"Zen Old Mincho",serif;color:#fff;font-size:1rem;letter-sp
 <header>
   <div class="wrap header-inner">
     <a class="brand" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" aria-label="くすリサーチ トップへ">
-      <svg class="mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-        <rect x="1" y="1" width="38" height="38" rx="8" fill="#1F5741"/>
-        <path d="M20 8c0 5-4 7-4 12a4 4 0 008 0c0-5-4-7-4-12z" fill="#E4EDE7"/>
-        <path d="M12 22c3 1 5 3 5 7M28 22c-3 1-5 3-5 7" stroke="#A9C7B6" stroke-width="1.6" stroke-linecap="round"/>
-        <circle cx="20" cy="21" r="2.2" fill="#B98A34"/>
-      </svg>
+      <img class="mark" src="logo_figure.png" alt="くすリサーチ ロゴ">
       <span class="brand-text">
         <strong>くすリサーチ</strong>
         <span>薬剤師によるおくすり相談</span>
@@ -320,13 +316,25 @@ footer h3{font-family:"Zen Old Mincho",serif;color:#fff;font-size:1rem;letter-sp
         </div>
       </div>
       <div class="hero-visual">
-        <!-- 朱印：認可の証 -->
-        <svg class="hero-seal" viewBox="0 0 96 96" aria-hidden="true">
-          <circle cx="48" cy="48" r="45" fill="rgba(255,255,255,.94)" stroke="#B93A2B" stroke-width="2.5"/>
-          <circle cx="48" cy="48" r="38" fill="none" stroke="#B93A2B" stroke-width="1"/>
-          <text x="48" y="38" text-anchor="middle" font-family="Zen Old Mincho,serif" font-size="15" font-weight="700" fill="#B93A2B" letter-spacing="1">薬剤師</text>
-          <text x="48" y="58" text-anchor="middle" font-family="Zen Old Mincho,serif" font-size="15" font-weight="700" fill="#B93A2B" letter-spacing="1">対応</text>
-          <line x1="26" y1="46" x2="70" y2="46" stroke="#B93A2B" stroke-width="1"/>
+        <!-- 朱印（角印）：薬剤師対応の証 -->
+        <svg class="hero-seal" viewBox="0 0 112 112" aria-hidden="true">
+          <defs>
+            <filter id="ink1" x="-12%" y="-12%" width="124%" height="124%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="4" result="n"/>
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+          </defs>
+          <g filter="url(#ink1)" transform="rotate(-5 56 56)">
+            <rect x="11" y="11" width="90" height="90" rx="10" fill="rgba(255,255,255,.93)" stroke="#B93A2B" stroke-width="5"/>
+            <rect x="18.5" y="18.5" width="75" height="75" rx="5" fill="none" stroke="#B93A2B" stroke-width="1.6"/>
+            <g fill="#B93A2B" font-family="'Zen Old Mincho',serif" font-weight="700" text-anchor="middle" dominant-baseline="central">
+              <text x="72" y="35" font-size="20.5">薬</text>
+              <text x="72" y="56" font-size="20.5">剤</text>
+              <text x="72" y="77" font-size="20.5">師</text>
+              <text x="40" y="44" font-size="21.5">対</text>
+              <text x="40" y="68" font-size="21.5">応</text>
+            </g>
+          </g>
         </svg>
         <div class="hero-photo">
           <img src="sugawara.jpg" alt="くすリサーチ 代表薬剤師 菅原 恭" loading="eager">
@@ -529,12 +537,24 @@ footer h3{font-family:"Zen Old Mincho",serif;color:#fff;font-size:1rem;letter-sp
       </div>
       <div class="trust-grid">
         <div class="trust-card">
-          <svg class="ic" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <circle cx="32" cy="32" r="30" fill="#F4EBD8"/>
-            <circle cx="32" cy="32" r="22" fill="none" stroke="#B93A2B" stroke-width="2"/>
-            <text x="32" y="28" text-anchor="middle" font-family="serif" font-size="11" font-weight="700" fill="#B93A2B">許可</text>
-            <text x="32" y="42" text-anchor="middle" font-family="serif" font-size="11" font-weight="700" fill="#B93A2B">済</text>
-            <line x1="16" y1="32" x2="48" y2="32" stroke="#B93A2B" stroke-width="1"/>
+          <svg class="ic" viewBox="0 0 72 72" aria-hidden="true">
+            <defs>
+              <filter id="ink2" x="-12%" y="-12%" width="124%" height="124%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.075" numOctaves="2" seed="9" result="n"/>
+                <feDisplacementMap in="SourceGraphic" in2="n" scale="1.9" xChannelSelector="R" yChannelSelector="G"/>
+              </filter>
+            </defs>
+            <g filter="url(#ink2)" transform="rotate(-4 36 36)">
+              <rect x="7" y="7" width="58" height="58" rx="7" fill="#fff" stroke="#B93A2B" stroke-width="3.4"/>
+              <rect x="12" y="12" width="48" height="48" rx="3.5" fill="none" stroke="#B93A2B" stroke-width="1.1"/>
+              <g fill="#B93A2B" font-family="'Zen Old Mincho',serif" font-weight="700" text-anchor="middle" dominant-baseline="central">
+                <text x="47" y="24" font-size="14">許</text>
+                <text x="47" y="36.5" font-size="14">可</text>
+                <text x="47" y="49" font-size="14">取</text>
+                <text x="26" y="30" font-size="14.5">得</text>
+                <text x="26" y="43" font-size="14.5">済</text>
+              </g>
+            </g>
           </svg>
           <div>
             <h3>国の許可を受けた、実在の薬局です</h3>
@@ -594,16 +614,16 @@ footer h3{font-family:"Zen Old Mincho",serif;color:#fff;font-size:1rem;letter-sp
           <h2>ご相談いただける、国・地域</h2>
         </div>
         <div class="countries-list">
-          <span class="country"><span class="dot"></span>アメリカ</span>
-          <span class="country"><span class="dot"></span>カナダ</span>
-          <span class="country"><span class="dot"></span>イギリス</span>
-          <span class="country"><span class="dot"></span>スイス</span>
-          <span class="country"><span class="dot"></span>中国</span>
-          <span class="country"><span class="dot"></span>韓国</span>
-          <span class="country"><span class="dot"></span>タイ</span>
-          <span class="country"><span class="dot"></span>シンガポール</span>
-          <span class="country"><span class="dot"></span>ベトナム</span>
-          <span class="country"><span class="dot"></span>台湾</span>
+          <span class="country"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><g fill="#B22234"><rect y="0.000" width="30" height="1.538"/><rect y="3.077" width="30" height="1.538"/><rect y="6.154" width="30" height="1.538"/><rect y="9.231" width="30" height="1.538"/><rect y="12.308" width="30" height="1.538"/><rect y="15.385" width="30" height="1.538"/><rect y="18.462" width="30" height="1.538"/></g><rect width="12" height="10.77" fill="#3C3B6E"/><g fill="#fff"><circle cx="1.30" cy="1.10" r="0.55"/><circle cx="3.70" cy="1.10" r="0.55"/><circle cx="6.10" cy="1.10" r="0.55"/><circle cx="8.50" cy="1.10" r="0.55"/><circle cx="10.90" cy="1.10" r="0.55"/><circle cx="2.50" cy="3.60" r="0.55"/><circle cx="4.90" cy="3.60" r="0.55"/><circle cx="7.30" cy="3.60" r="0.55"/><circle cx="9.70" cy="3.60" r="0.55"/><circle cx="1.30" cy="6.10" r="0.55"/><circle cx="3.70" cy="6.10" r="0.55"/><circle cx="6.10" cy="6.10" r="0.55"/><circle cx="8.50" cy="6.10" r="0.55"/><circle cx="10.90" cy="6.10" r="0.55"/><circle cx="2.50" cy="8.60" r="0.55"/><circle cx="4.90" cy="8.60" r="0.55"/><circle cx="7.30" cy="8.60" r="0.55"/><circle cx="9.70" cy="8.60" r="0.55"/></g></svg>アメリカ</span>
+          <span class="country"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect width="7.5" height="20" fill="#D52B1E"/><rect x="22.5" width="7.5" height="20" fill="#D52B1E"/><path d="M15 4.2l0.6 2.2 2-1-0.6 2.1 2.3-0.2-1.5 1.6 0.6 0.5-0.3 1.6 2.4-0.5-0.2 1.1 1.8 1.7-2.4 0.5 0.4 1.2-2.6-0.6 0.2 2.8-1 -1.4-1 1.4 0.2-2.8-2.6 0.6 0.4-1.2-2.4-0.5 1.8-1.7-0.2-1.1 2.4 0.5-0.3-1.6 0.6-0.5-1.5-1.6 2.3 0.2-0.6-2.1 2 1z" fill="#D52B1E"/></svg>カナダ</span>
+          <span class="country"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#012169"/><path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0L30 20M30 0L0 20" stroke="#C8102E" stroke-width="2"/><rect x="12" width="6" height="20" fill="#fff"/><rect y="7" width="30" height="6" fill="#fff"/><rect x="13" width="4" height="20" fill="#C8102E"/><rect y="8" width="30" height="4" fill="#C8102E"/></svg>イギリス</span>
+          <span class="country"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#D52B1E"/><rect x="13" y="4" width="4" height="12" fill="#fff"/><rect x="9" y="8" width="12" height="4" fill="#fff"/></svg>スイス</span>
+          <span class="country"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#DE2910"/><polygon points="6.00,1.60 6.80,3.90 9.23,3.95 7.29,5.42 8.00,7.75 6.00,6.36 4.00,7.75 4.71,5.42 2.77,3.95 5.20,3.90" fill="#FFDE00"/><polygon points="12.66,2.31 11.80,2.37 11.56,3.20 11.24,2.40 10.38,2.43 11.04,1.88 10.74,1.07 11.47,1.52 12.15,0.99 11.95,1.83" fill="#FFDE00"/><polygon points="14.42,5.27 13.62,4.97 13.05,5.61 13.09,4.75 12.30,4.42 13.13,4.19 13.21,3.34 13.68,4.05 14.52,3.86 13.98,4.53" fill="#FFDE00"/><polygon points="14.10,8.54 13.45,7.98 12.70,8.39 13.03,7.60 12.40,7.01 13.26,7.08 13.63,6.31 13.82,7.14 14.67,7.25 13.94,7.70" fill="#FFDE00"/><polygon points="11.71,11.18 11.29,10.43 10.44,10.56 11.02,9.93 10.64,9.17 11.42,9.53 12.03,8.92 11.92,9.77 12.69,10.17 11.85,10.33" fill="#FFDE00"/></svg>中国</span>
+          <span class="country"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><g transform="translate(5 4) rotate(25)" fill="#000"><rect x="-3" y="-2.2" width="6" height="1"/><rect x="-3" y="-0.5" width="6" height="1"/><rect x="-3" y="1.2" width="6" height="1"/></g><g transform="translate(25 4) rotate(-25)" fill="#000"><rect x="-3" y="-2.2" width="6" height="1"/><rect x="-3" y="-0.5" width="2.3" height="1"/><rect x="0.7" y="-0.5" width="2.3" height="1"/><rect x="-3" y="1.2" width="6" height="1"/></g><g transform="translate(5 16) rotate(-25)" fill="#000"><rect x="-3" y="-2.2" width="2.3" height="1"/><rect x="0.7" y="-2.2" width="2.3" height="1"/><rect x="-3" y="-0.5" width="6" height="1"/><rect x="-3" y="1.2" width="2.3" height="1"/><rect x="0.7" y="1.2" width="2.3" height="1"/></g><g transform="translate(25 16) rotate(25)" fill="#000"><rect x="-3" y="-2.2" width="2.3" height="1"/><rect x="0.7" y="-2.2" width="2.3" height="1"/><rect x="-3" y="-0.5" width="2.3" height="1"/><rect x="0.7" y="-0.5" width="2.3" height="1"/><rect x="-3" y="1.2" width="2.3" height="1"/><rect x="0.7" y="1.2" width="2.3" height="1"/></g><g transform="rotate(-33 15 10)"><path d="M15 4a6 6 0 010 12a3 3 0 010-6a3 3 0 000-6z" fill="#CD2E3A"/><path d="M15 16a6 6 0 010-12a3 3 0 010 6a3 3 0 000 6z" fill="#0047A0"/></g></svg>韓国</span>
+          <span class="country"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#A51931"/><rect y="3.33" width="30" height="3.33" fill="#fff"/><rect y="6.67" width="30" height="6.67" fill="#2D2A4A"/><rect y="13.33" width="30" height="3.33" fill="#fff"/></svg>タイ</span>
+          <span class="country"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect width="30" height="10" fill="#EF3340"/><circle cx="6" cy="5" r="3.2" fill="#fff"/><circle cx="7.4" cy="5" r="2.7" fill="#EF3340"/><polygon points="9.50,1.65 9.72,2.29 10.40,2.31 9.86,2.72 10.06,3.37 9.50,2.98 8.94,3.37 9.14,2.72 8.60,2.31 9.28,2.29" fill="#fff"/><polygon points="11.70,3.25 11.92,3.89 12.60,3.91 12.06,4.32 12.26,4.97 11.70,4.58 11.14,4.97 11.34,4.32 10.80,3.91 11.48,3.89" fill="#fff"/><polygon points="10.90,5.85 11.12,6.49 11.80,6.51 11.26,6.92 11.46,7.57 10.90,7.18 10.34,7.57 10.54,6.92 10.00,6.51 10.68,6.49" fill="#fff"/><polygon points="8.10,5.85 8.32,6.49 9.00,6.51 8.46,6.92 8.66,7.57 8.10,7.18 7.54,7.57 7.74,6.92 7.20,6.51 7.88,6.49" fill="#fff"/><polygon points="7.30,3.25 7.52,3.89 8.20,3.91 7.66,4.32 7.86,4.97 7.30,4.58 6.74,4.97 6.94,4.32 6.40,3.91 7.08,3.89" fill="#fff"/></svg>シンガポール</span>
+          <span class="country"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#DA251D"/><polygon points="15.00,5.00 16.18,8.38 19.76,8.45 16.90,10.62 17.94,14.05 15.00,12.00 12.06,14.05 13.10,10.62 10.24,8.45 13.82,8.38" fill="#FFFF00"/></svg>ベトナム</span>
+          <span class="country"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#FE0000"/><rect width="15" height="10" fill="#000095"/><circle cx="7.5" cy="5" r="3.4" fill="#fff"/><polygon points="10.50,5.00 8.93,5.83 9.00,7.60 7.50,6.65 6.00,7.60 6.07,5.83 4.50,5.00 6.07,4.17 6.00,2.40 7.50,3.35 9.00,2.40 8.93,4.17" fill="#fff"/><circle cx="7.5" cy="5" r="1.7" fill="#000095"/></svg>台湾</span>
           <span class="country" style="border-style:dashed">そのほかの国もご相談ください</span>
         </div>
         <p class="note">
@@ -611,19 +631,48 @@ footer h3{font-family:"Zen Old Mincho",serif;color:#fff;font-size:1rem;letter-sp
         </p>
       </div>
       <div>
-        <svg class="globe" viewBox="0 0 200 200" fill="none" aria-hidden="true">
-          <circle cx="100" cy="100" r="72" fill="#fff" stroke="#1F5741" stroke-width="2"/>
-          <ellipse cx="100" cy="100" rx="30" ry="72" fill="none" stroke="#DAD6CA" stroke-width="1.4"/>
-          <ellipse cx="100" cy="100" rx="58" ry="72" fill="none" stroke="#DAD6CA" stroke-width="1.4"/>
-          <line x1="28" y1="100" x2="172" y2="100" stroke="#DAD6CA" stroke-width="1.4"/>
-          <path d="M40 74h120M34 126h132" stroke="#DAD6CA" stroke-width="1.4"/>
-          <path d="M72 62c10 8 6 20 18 24s10 16 0 22-4 18-16 20" fill="#E4EDE7"/>
-          <path d="M120 70c8 2 14 10 10 18s-14 6-10 16 12 8 8 18" fill="#E4EDE7"/>
-          <circle cx="100" cy="100" r="5" fill="#B93A2B"/>
-          <path d="M100 100l38-30" stroke="#B98A34" stroke-width="2" stroke-dasharray="3 4" stroke-linecap="round"/>
-          <path d="M100 100l-34 34" stroke="#B98A34" stroke-width="2" stroke-dasharray="3 4" stroke-linecap="round"/>
-          <path d="M100 100l40 26" stroke="#B98A34" stroke-width="2" stroke-dasharray="3 4" stroke-linecap="round"/>
-          <circle cx="138" cy="70" r="4" fill="#B98A34"/><circle cx="66" cy="134" r="4" fill="#B98A34"/><circle cx="140" cy="126" r="4" fill="#B98A34"/>
+        <svg class="globe" viewBox="0 0 240 240" aria-hidden="true">
+          <defs>
+            <radialGradient id="oceanG" cx="37%" cy="31%" r="80%">
+              <stop offset="0%" stop-color="#D2ECF7"/>
+              <stop offset="42%" stop-color="#8DC5E4"/>
+              <stop offset="100%" stop-color="#3F7BA6"/>
+            </radialGradient>
+            <clipPath id="globeClip"><circle cx="120" cy="120" r="95"/></clipPath>
+          </defs>
+          <circle cx="120" cy="120" r="95" fill="url(#oceanG)"/>
+          <g clip-path="url(#globeClip)">
+            <g fill="#4FA06A">
+              <path d="M46 74c14-10 34-12 52-6 10 3 18-1 27 2 8 3 6 12-2 15-10 4-15 2-24 8-12 8-27 9-40 3-11-5-18-14-17-25z"/>
+              <path d="M110 96c9-2 15 4 15 13 0 8-4 13-2 21 2 10-3 20-11 24-7-4-9-13-7-21 1-7-3-11-2-19 1-8 3-16 7-18z"/>
+              <path d="M150 78c12-3 25 4 27 16 2 9-3 15-1 24 2 12-6 22-16 24-8-6-9-16-6-25 2-8-3-12-4-21-1-8 0-16 0-18z" opacity="0"/>
+              <path d="M158 70c14-2 26 6 28 20 2 10-4 17-2 27 3 14-7 26-19 27-9-7-10-18-7-28 2-9-4-14-4-24 0-9 1-17 4-19z"/>
+              <path d="M170 150c9-3 18 3 18 12 0 8-6 15-14 15-8 0-13-7-12-15 1-7 3-9 8-12z"/>
+              <path d="M120 150c6-1 10 3 9 9-1 7-6 12-12 11-5-1-7-7-6-13 1-5 4-6 9-7z"/>
+            </g>
+            <g fill="none" stroke="#ffffff" stroke-opacity="0.42" stroke-width="1.2">
+              <line x1="25" y1="120" x2="215" y2="120"/>
+              <ellipse cx="120" cy="120" rx="95" ry="34"/>
+              <ellipse cx="120" cy="120" rx="95" ry="66"/>
+              <line x1="120" y1="25" x2="120" y2="215"/>
+              <ellipse cx="120" cy="120" rx="34" ry="95"/>
+              <ellipse cx="120" cy="120" rx="66" ry="95"/>
+            </g>
+            <ellipse cx="88" cy="86" rx="50" ry="38" fill="#fff" opacity="0.14"/>
+            <path d="M120 25a95 95 0 010 190 95 95 0 0046-95 95 95 0 00-46-95z" fill="#0C3652" opacity="0.13"/>
+          </g>
+          <circle cx="120" cy="120" r="95" fill="none" stroke="#1C4E3A" stroke-width="2.4"/>
+          <g stroke="#B98A34" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round" fill="none">
+            <path d="M108 106C142 88 168 92 188 76"/>
+            <path d="M108 106C78 118 60 138 50 152"/>
+            <path d="M108 106C146 126 168 138 180 152"/>
+          </g>
+          <circle cx="188" cy="76" r="3.6" fill="#B98A34"/>
+          <circle cx="50" cy="152" r="3.6" fill="#B98A34"/>
+          <circle cx="180" cy="152" r="3.6" fill="#B98A34"/>
+          <circle cx="108" cy="106" r="10" fill="none" stroke="#B93A2B" stroke-width="1.6" opacity="0.45"/>
+          <circle cx="108" cy="106" r="5.5" fill="#B93A2B"/>
+          <path d="M186 66l7-2-2 6.5 3 1.5-4 1-1 4-3-5-3.5-1z" fill="#B93A2B"/>
         </svg>
       </div>
     </div>
@@ -744,12 +793,7 @@ footer h3{font-family:"Zen Old Mincho",serif;color:#fff;font-size:1rem;letter-sp
     <div class="footer-grid">
       <div>
         <div class="footer-brand">
-          <svg class="mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-            <rect x="1" y="1" width="38" height="38" rx="8" fill="#1F5741"/>
-            <path d="M20 8c0 5-4 7-4 12a4 4 0 008 0c0-5-4-7-4-12z" fill="#E4EDE7"/>
-            <path d="M12 22c3 1 5 3 5 7M28 22c-3 1-5 3-5 7" stroke="#A9C7B6" stroke-width="1.6" stroke-linecap="round"/>
-            <circle cx="20" cy="21" r="2.2" fill="#B98A34"/>
-          </svg>
+          <img class="mark" src="logo_figure.png" alt="くすリサーチ ロゴ">
           <strong>くすリサーチ</strong>
         </div>
         <dl>
